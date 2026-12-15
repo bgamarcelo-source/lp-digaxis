@@ -170,7 +170,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <span
               role="img"
-              aria-label="Espaço reservado: logo da Diga X"
+              aria-label="Espaço reservado: logo da DigaXis"
               className="reservado grid h-10 w-16 place-items-center border-2 border-dashed border-current font-display text-xs font-bold uppercase"
             >
               Logo
@@ -228,7 +228,7 @@ export default function App() {
           <p className="mt-10 max-w-[44ch] text-xl leading-snug">Atendemos festas e eventos em todo o norte do Paraná.</p>
 
           <h3 className="mt-20 font-display text-2xl font-bold uppercase tracking-wide">
-            Marcas que já fizeram evento com a Diga X
+            Marcas que já fizeram evento com a DigaXis
           </h3>
           <FaixaDeMarcas />
         </Dobra>
@@ -320,10 +320,10 @@ export default function App() {
               <Titulo>Gente que cuida da sua festa como se fosse nossa</Titulo>
               <div className="mt-10 flex max-w-[60ch] flex-col gap-5 text-lg">
                 <p>
-                  Somos o Ludson e a Joeline, à frente da Diga X há 12 anos. Começamos em{" "}
+                  Somos o Ludson e a Joeline, à frente da DigaXis há 12 anos. Começamos em{" "}
                   <AConfirmar valor={config.anoDeInicio} rotulo="ano de início" /> como "Diga X na Cabine". Com o
                   tempo, as festas foram pedindo mais: vieram o espelho mágico, a plataforma 360, o totem e as
-                  pelúcias, e o nome virou Diga X Eventos.
+                  pelúcias, e o nome virou DigaXis Eventos.
                 </p>
                 <p>
                   O jeito de atender continua o mesmo. A Joeline acompanha você do primeiro áudio no WhatsApp até o dia

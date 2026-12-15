@@ -1,5 +1,5 @@
 /**
- * Tudo o que ainda depende da Diga X mora aqui.
+ * Tudo o que ainda depende da DigaXis mora aqui.
  * Valor null = A CONFIRMAR: a página mostra o carimbo no lugar. Nada de número inventado.
  */
 export const config = {
@@ -18,7 +18,7 @@ export const config = {
     milFotosImpressas: null as number | null,
   },
 
-  /** Ano em que a Diga X começou (dobra 06), ex.: "2014". */
+  /** Ano em que a DigaXis começou (dobra 06), ex.: "2014". */
   anoDeInicio: null as string | null,
 
   /** Descrições que a copy deixou em XX (dobra 03). */
@@ -36,7 +36,7 @@ export const config = {
 
 /** Dados da marca que aparecem em mais de um lugar (fonte: dossiê do cliente, 03/12/2026). */
 export const marca = {
-  nome: "Diga X Eventos",
+  nome: "DigaXis Eventos",
   areaAtendida: "Londrina e até 100 km",
   horarioAtendimento: "das 9h às 19h",
 };

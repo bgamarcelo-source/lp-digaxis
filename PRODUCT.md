@@ -20,9 +20,9 @@ GitHub Pages com noindex até existir domínio próprio.
   por último, como "um extra". Chega pelo anúncio no celular.
 - Marketing de empresa de Londrina e região que quer a marca na mão de cada convidado num lançamento ou
   confraternização em dia de semana.
-- Assessores e cerimonialistas que indicam a Diga X e mandam o link para a cliente.
+- Assessores e cerimonialistas que indicam a DigaXis e mandam o link para a cliente.
 
-Trabalho de quem chega: saber o que a Diga X leva para a festa, sentir que a equipe cuida dos convidados e
+Trabalho de quem chega: saber o que a DigaXis leva para a festa, sentir que a equipe cuida dos convidados e
 perguntar no WhatsApp se a data está livre.
 
 ## Product Purpose
@@ -33,7 +33,7 @@ existe para gerar conversa no WhatsApp com pedido de data. Sucesso: conversa ini
 
 ## Positioning
 
-O equipamento é parecido em todo lugar; o que muda o dia é a equipe. A Diga X vende o dia inteiro, do primeiro
+O equipamento é parecido em todo lugar; o que muda o dia é a equipe. A DigaXis vende o dia inteiro, do primeiro
 áudio da Joeline no WhatsApp ao retorno pedido depois da festa, com monitor cuidando dos convidados do começo ao fim.
 
 ## Capabilities and Constraints
@@ -42,15 +42,15 @@ O equipamento é parecido em todo lugar; o que muda o dia é a equipe. A Diga X 
 - Cabine Dubai (LED por fora, TV passando as fotos) só chega em janeiro.
 - A confirmar: números da dobra 02 (cidades, eventos, fotos impressas), descrição do Totem e do Storymaker, ano de
   início, número oficial do WhatsApp, domínio (sugestão: digaxiseventoslondrina.com.br).
-- Grafia: a copy usa "Diga X"; o onboarding de 03/12 fechou "digaxis eventos" (logo e INPI). A página segue a copy
-  até o Marcelo decidir.
+- Grafia: decidida pelo Marcelo em 15/12: **DigaXis** (igual à logo e ao INPI). A copy original usava "Diga X".
+  O nome antigo "Diga X na Cabine", citado na história (dobra 06), ficou como está até o cliente confirmar a grafia dele.
 
 ## Brand Commitments
 
 - Cores da logo: vermelho escuro, preto e branco. Ícone de câmera branca em quadrado vermelho. Aceitam sugestão de cor.
 - Voz calorosa, próxima e confiante, com elegância. Português com acento, "para o", sem travessão, sem emoji na UI.
 - Não existem tokens de marca nem DNA. A logo do cliente ainda não está em arquivo: os SVG em `../assets/` são da
-  galaxIA e nunca entram como logo da Diga X. Nada de logo fabricada: a marca vai em texto até chegar o arquivo.
+  galaxIA e nunca entram como logo da DigaXis. Nada de logo fabricada: a marca vai em texto até chegar o arquivo.
 
 ## Evidence on Hand
 
