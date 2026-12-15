@@ -1,4 +1,4 @@
-# lp-digax
+# lp-digaxis
 
 Landing page da **DigaXis Eventos** (cliente da galaxIA, WORK #1355). Primeiro rascunho, para aprovação.
 React + Vite + Tailwind 4, no padrão das LPs da casa.

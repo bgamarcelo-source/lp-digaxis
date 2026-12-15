@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "lp-digax",
+      "name": "lp-digaxis",
       "dependencies": {
         "@fontsource-variable/hanken-grotesk": "^5.3.1",
         "@fontsource/big-shoulders-display": "^5.3.1",

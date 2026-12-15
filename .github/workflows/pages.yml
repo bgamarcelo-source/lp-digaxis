@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - run: bunx tsc --noEmit && bunx vite build --base /lp-digax/
+      - run: bunx tsc --noEmit && bunx vite build --base /lp-digaxis/
       - name: Marcar a prévia como noindex
         run: sed -i 's#<head>#<head>\n    <meta name="robots" content="noindex, nofollow" />#' dist/index.html
       - uses: actions/upload-pages-artifact@v3
