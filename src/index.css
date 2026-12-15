@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/*
+ * Mundo: ingresso de festa. Papel branco, vermelho escuro chapado, tinta preta.
+ * Cores da logo da Diga X (vermelho escuro, preto e branco). Tokens provisórios até existir
+ * o arquivo de marca em _design/marcas/.
+ */
+@theme {
+  --color-vinho: #7a1020;
+  --color-vinho-escuro: #4f0a15;
+  --color-vinho-claro: #f3d9dd;
+  --color-papel: #ffffff;
+  --color-tinta: #161113;
+  --color-tinta-suave: #4b4347;
+  --color-linha: #d8d0cd;
+
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Hanken Grotesk Variable", "Segoe UI", sans-serif;
+
+  /* Escala de título: herói do topo e título de dobra. */
+  --text-hero: clamp(3rem, 8.4vw, 6rem);
+  --text-hero--line-height: 0.88;
+  --text-hero--letter-spacing: -0.015em;
+  --text-titulo: clamp(2.6rem, 7vw, 5rem);
+  --text-titulo--line-height: 0.92;
+  --text-titulo--letter-spacing: -0.01em;
+
+  --shadow-flutuante: 0 8px 24px -6px color-mix(in srgb, var(--color-tinta) 45%, transparent);
+
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --dente: 9px;
+  /* Largura do canhoto do ingresso e da coluna de conteúdo (max-w-6xl). */
+  --largura-canhoto: 26rem;
+  --largura-conteudo: 72rem;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-vinho);
+  color: var(--color-papel);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 3px;
+}
+.sobre-vinho :focus-visible {
+  outline-color: var(--color-papel);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Borda de picote: meias-luas recortadas na base da dobra; a dobra de baixo aparece nos furos. */
+.picote {
+  position: relative;
+  margin-bottom: calc(var(--dente) * -1);
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent var(--dente), #000 calc(var(--dente) + 0.5px));
+  mask-image: radial-gradient(circle at 50% 100%, transparent var(--dente), #000 calc(var(--dente) + 0.5px));
+  -webkit-mask-size: calc(var(--dente) * 2.6) 100%;
+  mask-size: calc(var(--dente) * 2.6) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+/* Ingresso do topo e do fim: o canhoto vinho vai até a borda direita da tela. */
+@media (min-width: 48rem) {
+  .ingresso {
+    background: linear-gradient(
+      to right,
+      var(--color-papel)
+        max(calc(50% + var(--largura-conteudo) / 2 - var(--largura-canhoto)), calc(100% - var(--largura-canhoto))),
+      var(--color-vinho) 0
+    );
+  }
+}
+
+/* Linha de picote vertical (entre o corpo do ingresso e o canhoto). */
+.picote-vertical {
+  background-image: radial-gradient(circle, currentColor 2px, transparent 2.5px);
+  background-size: 6px 12px;
+  background-repeat: repeat-y;
+  background-position: center top;
+  width: 6px;
+}
+
+/* Espaço reservado: hachura diagonal, nunca parece material final. */
+.reservado {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 10px,
+    color-mix(in srgb, currentColor 9%, transparent) 10px 11px
+  );
+}
+
+/* Faixa de marcas rolando de lado. */
+@keyframes rolar {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.faixa-rolando {
+  animation: rolar 32s linear infinite;
+}
+.faixa:hover .faixa-rolando,
+.faixa[data-pausada="true"] .faixa-rolando {
+  animation-play-state: paused;
+}
+
+/* Canhoto: ao passar o mouse, o bilhete cede como se fosse destacar. */
+.destacavel {
+  transition: transform 450ms var(--ease-saida);
+  transform-origin: 0% 100%;
+}
+.destacavel:hover,
+.destacavel:focus-within {
+  transform: rotate(-1.5deg) translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .faixa-rolando {
+    animation: none;
+  }
+  .destacavel,
+  .destacavel:hover,
+  .destacavel:focus-within {
+    transition: none;
+    transform: none;
+  }
+}
