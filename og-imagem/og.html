@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  Fonte da imagem de prévia do link (public/og.png, 1200x630), a que aparece quando alguém
+  manda o endereço da página no WhatsApp. Sem logo: a marca vai em texto até chegar o arquivo.
+  Para gerar de novo (depois do bun install), na pasta do repositório:
+  "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot="public/og.png" "og-imagem/og.html"
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Big Shoulders Display";
+    font-weight: 800;
+    src: url("../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Hanken Grotesk";
+    font-weight: 100 900;
+    src: url("../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2") format("woff2");
+  }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #4f0a15; }
+  .ingresso {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: 1fr 6px 330px;
+    background: #ffffff;
+  }
+  .corpo { padding: 64px 56px 56px 72px; display: flex; flex-direction: column; justify-content: space-between; }
+  h1 {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 800; text-transform: uppercase;
+    font-size: 92px; line-height: 0.88; letter-spacing: -0.015em; color: #161113;
+  }
+  h1 span { color: #7a1020; }
+  .marca {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 800; text-transform: uppercase;
+    font-size: 34px; letter-spacing: 0.02em; color: #161113;
+  }
+  .picote-vertical {
+    background-image: radial-gradient(circle, #d8d0cd 2px, transparent 2.5px);
+    background-size: 6px 12px; background-repeat: repeat-y;
+  }
+  .canhoto {
+    background: #7a1020; color: #ffffff; padding: 64px 44px 56px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .canhoto p { font-family: "Hanken Grotesk", sans-serif; font-size: 26px; line-height: 1.3; font-weight: 500; }
+  .botao {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 800; text-transform: uppercase;
+    font-size: 34px; line-height: 1.05; color: #ffffff; padding-top: 22px; border-top: 2px dashed rgba(255,255,255,0.5);
+  }
+  .rotulo {
+    font-family: "Big Shoulders Display", sans-serif; font-weight: 800; text-transform: uppercase;
+    font-size: 24px; letter-spacing: 0.08em; color: #f3d9dd;
+  }
+</style>
+</head>
+<body>
+  <div class="ingresso">
+    <div class="corpo">
+      <h1>Cabine de fotos, espelho mágico e plataforma 360 <span>em Londrina e região</span></h1>
+      <div class="marca">DigaXis Eventos</div>
+    </div>
+    <div class="picote-vertical"></div>
+    <div class="canhoto">
+      <div class="rotulo">Londrina e até 100 km</div>
+      <p>Faça seus convidados viverem a festa e levarem um pedaço dela para casa.</p>
+      <div class="botao">Veja se a sua data está livre</div>
+    </div>
+  </div>
+</body>
+</html>

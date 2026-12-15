@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "og-imagem/og.html"
+        ],
+        "createdAt": "2026-12-15T11:58:00.704Z",
+        "reason": "Claude: og.html é a imagem de prévia do link (1200x630), não uma página; o título é o conteúdo inteiro da imagem"
+      }
+    ]
+  }
+}

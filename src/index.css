@@ -104,6 +104,11 @@ h3 {
   width: 6px;
 }
 
+/* Foto impressa presa no canhoto: torta como papel solto, endireita ao passar o mouse. */
+.impressao {
+  transform: rotate(-2deg);
+  transition: transform 450ms var(--ease-saida);
+}
 /* Espaço reservado: hachura diagonal, nunca parece material final. */
 .reservado {
   background-image: repeating-linear-gradient(
@@ -132,9 +137,29 @@ h3 {
   transition: transform 450ms var(--ease-saida);
   transform-origin: 0% 100%;
 }
-.destacavel:hover,
-.destacavel:focus-within {
-  transform: rotate(-1.5deg) translateY(-2px);
+/* Só com mouse: no toque o hover gruda, e com o calendário aberto o canhoto não pode mexer. */
+@media (hover: hover) and (pointer: fine) {
+  .destacavel:hover {
+    transform: rotate(-1.5deg) translateY(-2px);
+  }
+  .impressao:hover {
+    transform: rotate(0deg);
+  }
+}
+
+/* No celular o canhoto fica embaixo do texto: o corpo do ingresso ganha picote na base. */
+@media (max-width: 47.99rem) {
+  .picote-celular {
+    position: relative;
+    z-index: 1;
+    margin-bottom: calc(var(--dente) * -1);
+    -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent var(--dente), #000 calc(var(--dente) + 0.5px));
+    mask-image: radial-gradient(circle at 50% 100%, transparent var(--dente), #000 calc(var(--dente) + 0.5px));
+    -webkit-mask-size: calc(var(--dente) * 2.6) 100%;
+    mask-size: calc(var(--dente) * 2.6) 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -145,9 +170,11 @@ h3 {
     animation: none;
   }
   .destacavel,
-  .destacavel:hover,
-  .destacavel:focus-within {
+  .destacavel:hover {
     transition: none;
     transform: none;
+  }
+  .impressao {
+    transition: none;
   }
 }

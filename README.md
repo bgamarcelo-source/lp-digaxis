@@ -44,6 +44,13 @@ O nome antigo "Diga X na Cabine" (dobra 06) ficou como está até o cliente conf
 `.github/workflows/pages.yml` publica no GitHub Pages a cada push no `main`, com noindex.
 Na publicação no domínio próprio, o workflow sai e a faixa "Rascunho para aprovação" (topo do `App.tsx`) também.
 
+**Prévia do link (WhatsApp e redes):** tags `og:` no `index.html` e a imagem `public/og.png` (1200x630), gerada a
+partir de `og-imagem/og.html` (o comando está no próprio arquivo). Ao trocar de domínio, atualizar `og:url` e
+`og:image` no `index.html`: o WhatsApp só lê imagem com endereço completo.
+
+**Mensagem do WhatsApp:** fixa ("Oi! Vim pelo site e quero ver se minha data está livre."). O canhoto acrescenta a
+data, se a pessoa escolheu, e o "Quero na festa" de cada ativação acrescenta "Tenho interesse em: {ativação}.".
+
 ## Design
 
 Tokens provisórios em `src/index.css` (vermelho escuro `#7a1020`, preto `#161113`, branco), até existir o

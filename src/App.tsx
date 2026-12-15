@@ -34,8 +34,9 @@ function Dobra({
 
 /**
  * O ingresso com canhoto (topo e chamada final): corpo branco à esquerda, picote vertical e o
- * canhoto vinho à direita, que vai até a borda da tela. No celular o canhoto desce para baixo do texto,
- * e o `abaixo` (foto do topo) vem depois do canhoto.
+ * canhoto vinho à direita, que vai até a borda da tela.
+ * `foto` é a impressão da cabine presa no canhoto: no computador fica em cima do canhoto, à vista na
+ * primeira tela; no celular desce para depois do botão, para o botão continuar na primeira tela.
  */
 function Ingresso({
   ordem,
@@ -43,31 +44,42 @@ function Ingresso({
   picote,
   texto,
   rotuloBotao,
-  abaixo,
+  foto,
 }: {
   ordem: number;
   rotulo: string;
   picote: boolean;
   texto: ReactNode;
   rotuloBotao: string;
-  abaixo?: ReactNode;
+  foto?: ReactNode;
 }) {
   return (
     <section aria-label={rotulo} style={camada(ordem)} className={`ingresso relative bg-papel ${picote ? "picote" : ""}`}>
       <div className="mx-auto grid max-w-6xl md:grid-cols-[1fr_auto_var(--largura-canhoto)] md:grid-rows-[auto_1fr]">
-        <div
-          className={`flex flex-col justify-center gap-4 px-5 pt-6 pb-8 sm:px-8 md:col-start-1 md:row-start-1 md:gap-8 md:pt-20 ${abaixo ? "md:pb-10" : "md:row-span-2 md:pb-20"}`}
-        >
+        <div className="picote-celular flex flex-col justify-center gap-4 bg-papel px-5 pt-6 pb-8 sm:px-8 md:bg-transparent md:col-start-1 md:row-span-2 md:row-start-1 md:gap-8 md:py-20">
           {texto}
         </div>
         <div aria-hidden className="picote-vertical hidden text-linha md:col-start-2 md:row-span-2 md:row-start-1 md:block" />
-        <div className="bg-vinho px-5 pt-6 pb-12 sm:px-8 md:col-start-3 md:row-span-2 md:row-start-1 md:flex md:flex-col md:justify-center md:py-20">
+        <div
+          className={`bg-vinho px-5 pt-6 sm:px-8 md:col-start-3 md:flex md:flex-col ${
+            foto ? "pb-10 md:row-start-2 md:justify-start md:pt-8 md:pb-16" : "pb-12 md:row-span-2 md:row-start-1 md:justify-center md:py-20"
+          }`}
+        >
           <Canhoto rotuloBotao={rotuloBotao} />
         </div>
-        {abaixo && <div className="px-5 pb-16 sm:px-8 md:col-start-1 md:row-start-2 md:pb-24">{abaixo}</div>}
+        {foto && (
+          <div className="bg-vinho px-5 pb-16 sm:px-8 md:col-start-3 md:row-start-1 md:pt-12 md:pb-0">
+            <Impressao>{foto}</Impressao>
+          </div>
+        )}
       </div>
     </section>
   );
+}
+
+/** Moldura de foto impressa na cabine: margem branca de papel, levemente torta, presa no canhoto. */
+function Impressao({ children }: { children: ReactNode }) {
+  return <figure className="impressao bg-papel p-3 pb-4 text-tinta-suave shadow-flutuante">{children}</figure>;
 }
 
 function Titulo({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -202,12 +214,11 @@ export default function App() {
               </p>
             </>
           }
-          abaixo={
+          foto={
             <Reservado
               titulo="Foto ou vídeo de festa"
-              detalhe="Convidados na cabine, foto impressa na mão. Horizontal no computador, vertical no celular."
-              proporcao="larga"
-              className="text-tinta-suave"
+              detalhe="Convidados na cabine com a foto impressa na mão. Formato 3:2, deitado."
+              proporcao="paisagem-baixa"
             />
           }
         />
@@ -254,7 +265,7 @@ export default function App() {
               {ativacoes.map((a) => (
                 <li
                   key={a.nome}
-                  className={`grid gap-1.5 border-b border-linha py-6 sm:grid-cols-[13rem_1fr] sm:gap-6 ${a.novidade ? "bg-vinho-claro/60 px-4 sm:px-5" : ""}`}
+                  className={`grid gap-1.5 border-b border-linha py-6 sm:grid-cols-[13rem_1fr] sm:gap-x-6 sm:gap-y-3 ${a.novidade ? "-mx-4 bg-vinho-claro/60 px-4 sm:-mx-5 sm:px-5" : ""}`}
                 >
                   <h3 className="font-display text-2xl font-extrabold uppercase leading-none tracking-wide text-vinho">
                     {a.nome}
@@ -268,6 +279,18 @@ export default function App() {
                     )}
                     {a.texto}
                   </div>
+                  <LinkWhatsApp
+                    ativacao={a.nome}
+                    aria-label={`Quero ${a.nome} na festa: falar no WhatsApp`}
+                    className="group -ml-0.5 inline-flex min-h-11 items-center gap-2 justify-self-start font-display text-lg font-bold uppercase tracking-wide text-tinta underline decoration-vinho decoration-2 underline-offset-4 hover:text-vinho sm:col-start-2"
+                  >
+                    Quero na festa
+                    <ArrowRight
+                      aria-hidden
+                      className="size-4 transition-transform duration-300 ease-(--ease-saida) group-hover:translate-x-1"
+                      strokeWidth={2.5}
+                    />
+                  </LinkWhatsApp>
                 </li>
               ))}
             </ul>

@@ -20,7 +20,7 @@ OWN-WORLD: papel branco de bilhete e vermelho escuro chapado em faixas de largur
 
 STORY: entende o que a DigaXis leva para a festa, acredita que a equipe cuida dos convidados, aperta para perguntar se a data está livre.
 
-FIRST VIEWPORT: bilhete principal ocupando a tela: H1 grande à esquerda em caixa alta sobre o branco, faixa vermelha com o canhoto à direita trazendo "Londrina e região", campo DATA em branco e o botão "Reserve sua data agora". No celular, o canhoto desce para baixo do H1, separado por picote. Botão flutuante de WhatsApp sempre visível.
+FIRST VIEWPORT: bilhete principal ocupando a tela: H1 grande à esquerda em caixa alta sobre o branco, faixa vermelha com o canhoto à direita: a foto da festa presa como impressão da cabine, a área atendida ("Londrina e até 100 km", do dossiê), campo DATA em branco e o botão "Reserve sua data agora". No celular, o canhoto desce para baixo do H1, separado por picote, e a foto vem depois do botão. Botão flutuante de WhatsApp sempre visível.
 
 FORM: ingresso de evento, candidato 6 da lista própria. seed:c478cf5fc55518b7
 

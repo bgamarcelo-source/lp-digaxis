@@ -32,7 +32,7 @@ export function Canhoto({ rotuloBotao }: { rotuloBotao: string }) {
           min={hojeLocal()}
           value={data}
           onChange={(e) => setData(e.target.value)}
-          className="w-full border-0 border-b-2 border-papel bg-transparent pb-1.5 font-display text-2xl font-bold tabular-nums md:text-3xl text-papel [color-scheme:dark] focus-visible:outline-offset-4"
+          className="min-h-12 w-full appearance-none rounded-none border-0 border-b-2 border-papel bg-transparent pb-1.5 text-left font-display text-2xl font-bold tabular-nums text-papel [color-scheme:dark] focus-visible:outline-offset-4 md:text-3xl [&::-webkit-date-and-time-value]:text-left"
         />
       </div>
 

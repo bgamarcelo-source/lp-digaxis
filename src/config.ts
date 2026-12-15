@@ -43,13 +43,17 @@ export const marca = {
 
 export const MENSAGEM_WHATSAPP = "Oi! Vim pelo site e quero ver se minha data está livre.";
 
-/** Link do WhatsApp com a mensagem pronta e, se a pessoa escolheu, a data da festa (aaaa-mm-dd). */
-export function linkWhatsApp(data = "") {
+/**
+ * Link do WhatsApp com a mensagem pronta. Acrescenta, quando houver, a data da festa (aaaa-mm-dd)
+ * e a ativação que a pessoa escolheu na dobra 03.
+ */
+export function linkWhatsApp({ data = "", ativacao = "" }: { data?: string; ativacao?: string } = {}) {
   let texto = MENSAGEM_WHATSAPP;
   if (data) {
     const [ano, mes, dia] = data.split("-");
     texto += ` A data é ${dia}/${mes}/${ano}.`;
   }
+  if (ativacao) texto += ` Tenho interesse em: ${ativacao}.`;
   const t = encodeURIComponent(texto);
   return config.whatsappNumero ? `https://wa.me/55${config.whatsappNumero}?text=${t}` : `https://wa.me/?text=${t}`;
 }
