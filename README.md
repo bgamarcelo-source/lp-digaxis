@@ -15,10 +15,14 @@ bun run dev      # http://localhost:5201
 bun run build
 ```
 
-## O que falta (espaços reservados na página)
+## O que falta (dados a confirmar)
 
-Molduras tracejadas com hachura = material do cliente. Carimbo "A confirmar" = dado que a copy deixou em XX.
-Para achar no código: procurar por `<Reservado` e `<AConfirmar`.
+Carimbo "A confirmar" = dado que a copy deixou em XX. Para achar no código: procurar por `<AConfirmar`.
+
+Fotos, prints e logos já entraram (material do cliente no Drive, 17 e 18/12/2026, card #1355): fotos em
+`public/fotos` (webp), logos dos parceiros em `public/marcas` (lista em `marcas`, `src/config.ts`) e a logo da
+DigaXis em `public/logo-digaxis.svg`, convertida do PDF oficial "logomarca Diga Xis Eventos". Os prints dos
+depoimentos foram recortados sem o nome nem o número de quem mandou.
 
 | Falta | Onde entra |
 |---|---|
@@ -26,9 +30,6 @@ Para achar no código: procurar por `<Reservado` e `<AConfirmar`.
 | Números da dobra 02 (cidades, eventos, fotos impressas) | `config.numeros` em `src/config.ts` (só o número; a página põe "+" e "mil") |
 | Como funcionam o Totem e o Storymaker | `config.descricoes` em `src/config.ts` |
 | Ano de início | `config.anoDeInicio` em `src/config.ts` |
-| Logos das marcas corporativas (lista no dossiê do cliente) | faixa da dobra 02, só depois da autorização do cliente |
-| Logo da DigaXis | cabeçalho. Os SVG em `../assets/` são da galaxIA, não do cliente |
-| Foto ou vídeo do topo, portfólio (8), fotos e prints dos depoimentos (3), foto do Ludson e da Joeline | `<Reservado>` em `src/App.tsx`. Material cobrado no card #1354 |
 | Domínio | sugestão do card: digaxiseventoslondrina.com.br |
 | GTM e pixel Meta | comentário `PENDENTE` no `index.html` |
 

@@ -39,7 +39,7 @@ O equipamento é parecido em todo lugar; o que muda o dia é a equipe. A DigaXis
 ## Capabilities and Constraints
 
 - 12 anos de mercado. Atendimento no WhatsApp pela Joeline, das 9h às 19h. Dono: Ludson.
-- Cabine Dubai (LED por fora, TV passando as fotos) só chega em janeiro.
+- Cabine Dubai: fora da página por pedido da equipe (15/12).
 - A confirmar: números da dobra 02 (cidades, eventos, fotos impressas), descrição do Totem e do Storymaker, ano de
   início, número oficial do WhatsApp, domínio (sugestão: digaxiseventoslondrina.com.br).
 - Grafia: decidida pelo Marcelo em 15/12: **DigaXis** (igual à logo e ao INPI). A copy original usava "Diga X".
@@ -49,15 +49,15 @@ O equipamento é parecido em todo lugar; o que muda o dia é a equipe. A DigaXis
 
 - Cores da logo: vermelho escuro, preto e branco. Ícone de câmera branca em quadrado vermelho. Aceitam sugestão de cor.
 - Voz calorosa, próxima e confiante, com elegância. Português com acento, "para o", sem travessão, sem emoji na UI.
-- Não existem tokens de marca nem DNA. A logo do cliente ainda não está em arquivo: os SVG em `../assets/` são da
-  galaxIA e nunca entram como logo da DigaXis. Nada de logo fabricada: a marca vai em texto até chegar o arquivo.
+- Não existem tokens de marca nem DNA. Logo oficial em `public/logo-digaxis.svg` (do PDF do cliente). Os SVG em
+  `../assets/` são da galaxIA e nunca entram como logo da DigaXis.
 
 ## Evidence on Hand
 
 - Copy aprovada das 7 dobras (card #1327).
-- Fotos e vídeos das festas: ainda não chegaram (cobrança no card #1354). Espaço reservado bem marcado.
-- Depoimentos: prints na pasta Feedbacks do Drive, ainda não tratados. Espaço reservado.
-- Marcas corporativas citadas pelo cliente (lista no dossiê): sem autorização. Espaço reservado na faixa, sem nome.
+- Fotos das festas: banco de imagens do cliente no Drive (17 e 18/12), já na página. Vídeos ainda não entraram.
+- Depoimentos: prints IMG_2811 (casamento) e IMG_2816 (festa) da pasta Feedbacks, sem nome de cliente.
+- Marcas parceiras: 25 logos enviadas pelo cliente (pasta de logos do Drive, 18/12), na faixa da dobra 02.
 - Proibido inventar número, depoimento, cliente ou preço.
 
 ## Product Principles

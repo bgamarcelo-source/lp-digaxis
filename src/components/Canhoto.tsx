@@ -19,7 +19,7 @@ export function Canhoto({ rotuloBotao }: { rotuloBotao: string }) {
   const id = useId();
 
   return (
-    <div className="destacavel sobre-vinho flex flex-col gap-4 text-papel md:gap-6">
+    <div data-canhoto className="destacavel sobre-vinho flex flex-col gap-4 text-papel md:gap-6">
       <p className="font-display text-2xl font-bold uppercase leading-none tracking-wide">{marca.areaAtendida}</p>
 
       <div className="flex flex-col gap-1.5">

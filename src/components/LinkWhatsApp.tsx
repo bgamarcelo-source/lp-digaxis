@@ -7,16 +7,20 @@ export function LinkWhatsApp({
   ativacao,
   className,
   "aria-label": ariaLabel,
+  inert,
   children,
 }: {
   data?: string;
   ativacao?: string;
   className?: string;
   "aria-label"?: string;
+  /** Fora do teclado e da leitura de tela enquanto estiver escondido. */
+  inert?: boolean;
   children: ReactNode;
 }) {
   return (
     <a
+      inert={inert}
       href={linkWhatsApp({ data, ativacao })}
       target="_blank"
       rel="noopener noreferrer"

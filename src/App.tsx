@@ -3,8 +3,8 @@ import { ArrowRight, Clock, Pause, Play, UsersRound } from "lucide-react";
 import { BotaoFlutuante } from "./components/BotaoFlutuante";
 import { Canhoto } from "./components/Canhoto";
 import { LinkWhatsApp } from "./components/LinkWhatsApp";
-import { AConfirmar, Carimbo, Reservado, type Proporcao } from "./components/Reservado";
-import { config, marca } from "./config";
+import { AConfirmar } from "./components/Reservado";
+import { config, marca, marcas, midia } from "./config";
 
 /**
  * Ordem de empilhamento das dobras: as de cima ficam por cima, para o picote (furos na base)
@@ -86,23 +86,55 @@ function Titulo({ children, className = "" }: { children: ReactNode; className?:
   return <h2 className={`font-display text-titulo font-extrabold uppercase ${className}`}>{children}</h2>;
 }
 
+/** Foto real de festa, em public/fotos. A proporção vem do próprio arquivo, salvo `className`. */
+function Foto({
+  arquivo,
+  alt,
+  className = "",
+  primeira = false,
+  inteira = false,
+}: {
+  arquivo: string;
+  alt: string;
+  className?: string;
+  /** Foto da primeira tela: carrega na hora, sem esperar a rolagem. */
+  primeira?: boolean;
+  /** Mostra a imagem inteira, sem cortar (prints). */
+  inteira?: boolean;
+}) {
+  return (
+    <img
+      src={midia(`fotos/${arquivo}.webp`)}
+      alt={alt}
+      loading={primeira ? "eager" : "lazy"}
+      fetchPriority={primeira ? "high" : "auto"}
+      decoding="async"
+      className={`block w-full ${inteira ? "h-auto" : "object-cover"} ${className}`}
+    />
+  );
+}
+
 /** Faixa de logos rolando de lado, com botão para pausar (teclado e toque também precisam parar). */
 function FaixaDeMarcas() {
   const [pausada, setPausada] = useState(false);
-  const n = config.quantidadeDeMarcas;
+  const n = marcas.length;
   return (
     <div className="mt-6">
       <div className="faixa overflow-hidden border-y-2 border-dashed border-papel/50 py-6" data-pausada={pausada}>
-        <ul className="faixa-rolando flex w-max gap-6" aria-label="Logos das marcas, aguardando autorização do cliente">
-          {[...Array(n * 2)].map((_, i) => (
+        <ul className="faixa-rolando flex w-max gap-4" aria-label="Marcas que já fizeram evento com a DigaXis">
+          {[...marcas, ...marcas].map((m, i) => (
             <li
               key={i}
               aria-hidden={i >= n}
-              className="reservado grid h-20 w-44 shrink-0 place-items-center border-2 border-dashed border-papel/70 px-3 text-center font-display text-sm font-bold uppercase leading-tight"
+              className={`grid h-20 w-44 shrink-0 place-items-center px-4 py-3 ${m.escuro ? "bg-tinta" : "bg-papel"}`}
             >
-              Logo da marca {(i % n) + 1}
-              <br />
-              aguardando autorização
+              <img
+                src={midia(`marcas/${m.arquivo}.png`)}
+                alt={i >= n ? "" : m.nome}
+                loading="lazy"
+                decoding="async"
+                className="max-h-14 max-w-full object-contain"
+              />
             </li>
           ))}
         </ul>
@@ -120,7 +152,7 @@ function FaixaDeMarcas() {
   );
 }
 
-const ativacoes: { nome: string; texto: ReactNode; novidade?: boolean }[] = [
+const ativacoes: { nome: string; texto: ReactNode }[] = [
   { nome: "Cabine de fotos", texto: "Os convidados fazem pose e saem com a foto impressa na hora." },
   { nome: "Cabine inflável com LED", texto: "Cabe a turma toda, até 10 pessoas." },
   { nome: "Plataforma 360", texto: "A câmera gira em volta do convidado e o vídeo sai pronto para postar." },
@@ -132,24 +164,34 @@ const ativacoes: { nome: string; texto: ReactNode; novidade?: boolean }[] = [
   },
   { nome: "Álbum dedicatória", texto: "O convidado cola a foto e deixa um recado para quem fez a festa." },
   { nome: "Máquina de pelúcias e brindes", texto: "Cada convidado tenta pegar a sua lembrança." },
-  { nome: "Cabine Dubai", texto: "LED por fora e uma TV passando as fotos da festa.", novidade: true },
 ];
 
-const portfolio: { titulo: string; detalhe: string; proporcao: Proporcao }[] = [
-  { titulo: "Vídeo curto de 15 anos", detalhe: "Plataforma 360, vertical 9:16", proporcao: "vertical" },
-  { titulo: "Foto de casamento na cabine", detalhe: "Convidados com a foto impressa", proporcao: "quadrada" },
-  { titulo: "Evento de empresa", detalhe: "Cabine com a marca do cliente", proporcao: "retrato" },
-  { titulo: "Foto de aniversário", detalhe: "Espelho mágico ou cabine", proporcao: "retrato" },
-  { titulo: "Vídeo curto de festa", detalhe: "Vertical 9:16, sem som", proporcao: "vertical" },
-  { titulo: "Foto da turma no inflável", detalhe: "Cabine inflável com LED", proporcao: "quadrada" },
-  { titulo: "Detalhe da foto impressa", detalhe: "Moldura com o tema da festa", proporcao: "retrato" },
-  { titulo: "Vídeo do espelho mágico", detalhe: "Vertical 9:16, sem som", proporcao: "vertical" },
+/** Fotos reais (banco de imagens do cliente, 18/12/2026), em public/fotos. */
+const portfolio: { arquivo: string; legenda: string }[] = [
+  { arquivo: "moldura-brandt", legenda: "Confraternização de empresa com moldura da marca" },
+  { arquivo: "aniversario-infantil", legenda: "Aniversário infantil" },
+  { arquivo: "cabine-grupo-inglaterra", legenda: "Cabine personalizada para os 25 anos de uma empresa" },
+  { arquivo: "album-dedicatoria", legenda: "Álbum dedicatória com fotos e recados" },
+  { arquivo: "maquina-principia", legenda: "Máquina de brindes em evento de marca" },
+  { arquivo: "cabine-e-espelho", legenda: "Cabine de fotos e espelho mágico lado a lado" },
+  { arquivo: "moldura-coco-bambu", legenda: "Foto impressa com moldura de restaurante" },
 ];
 
+/** Prints reais de clientes (pasta Feedbacks), sem nome nem número de quem mandou. */
 const depoimentos = [
-  { tipo: "15 anos", foto: "Foto da festa de 15 anos, com a galera na cabine" },
-  { tipo: "Casamento", foto: "Foto do casamento, convidados na cabine ou no espelho" },
-  { tipo: "Empresa", foto: "Foto do evento corporativo, marca na moldura" },
+  {
+    tipo: "Casamento",
+    foto: { arquivo: "casamento", alt: "Noivos na cabine de fotos da DigaXis" },
+    print: { arquivo: "print-casamento", alt: "Mensagem da noiva: foi impecável, estão de parabéns, excelente trabalho" },
+  },
+  {
+    tipo: "Festa",
+    foto: { arquivo: "15-anos", alt: "Aniversariante com pelúcia ao lado da máquina de pelúcias" },
+    print: {
+      arquivo: "print-festa",
+      alt: "Mensagem de cliente: a cabine foi um sucesso total, o álbum com recados foi um presente emocionante e a máquina de ursinhos foi o diferencial",
+    },
+  },
 ];
 
 const { numeros } = config;
@@ -174,21 +216,12 @@ export default function App() {
 
       {/* Aviso de rascunho: sai na versão para o ar. */}
       <div className="bg-tinta px-5 py-2.5 text-center text-sm text-papel">
-        Rascunho para aprovação. Molduras tracejadas e carimbos "a confirmar" aguardam material do cliente.
+        Rascunho para aprovação. Os carimbos "a confirmar" aguardam os números do cliente.
       </div>
 
       <header className="relative z-30 border-b border-linha bg-papel">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <div className="flex items-center gap-3">
-            <span
-              role="img"
-              aria-label="Espaço reservado: logo da DigaXis"
-              className="reservado grid h-10 w-16 place-items-center border-2 border-dashed border-current font-display text-xs font-bold uppercase"
-            >
-              Logo
-            </span>
-            <span className="font-display text-2xl font-extrabold uppercase leading-none">{marca.nome}</span>
-          </div>
+          <img src={midia("logo-digaxis.svg")} alt={marca.nome} width={175} height={50} className="h-11 w-auto sm:h-12" />
           <LinkWhatsApp className="hidden items-center gap-2 font-display text-lg font-bold uppercase tracking-wide underline decoration-2 underline-offset-4 hover:text-vinho sm:inline-flex">
             Reserve sua data agora
             <ArrowRight aria-hidden className="size-5" />
@@ -202,23 +235,27 @@ export default function App() {
           ordem={0}
           rotulo="Topo"
           picote
-          rotuloBotao="Reserve sua data agora"
+          rotuloBotao="Ver se minha data está livre no WhatsApp"
           texto={
             <>
               <h1 className="font-display text-hero font-extrabold uppercase">
                 Cabine de fotos, espelho mágico e plataforma 360{" "}
                 <span className="text-vinho">em Londrina e região</span>
               </h1>
-              <p className="max-w-[38ch] text-xl leading-snug text-tinta-suave md:text-2xl">
-                Faça seus convidados viverem a festa e levarem um pedaço dela para casa.
+              <p className="max-w-[38ch] text-xl font-semibold leading-snug md:text-2xl">
+                Seus convidados já viram cabine de fotos. Ainda não viram essas.
+              </p>
+              <p className="max-w-[40ch] text-lg leading-snug text-tinta-suave md:text-xl">
+                A equipe da DigaXis monta, opera e cuida dos convidados a festa inteira. Você só aproveita.
               </p>
             </>
           }
           foto={
-            <Reservado
-              titulo="Foto ou vídeo de festa"
-              detalhe="Convidados na cabine com a foto impressa na mão. Formato 3:2, deitado."
-              proporcao="paisagem-baixa"
+            <Foto
+              arquivo="topo-cabine"
+              alt="Grupo de amigas mandando beijo dentro da cabine de fotos da DigaXis"
+              className="aspect-[3/2]"
+              primeira
             />
           }
         />
@@ -265,20 +302,12 @@ export default function App() {
               {ativacoes.map((a) => (
                 <li
                   key={a.nome}
-                  className={`grid gap-1.5 border-b border-linha py-6 sm:grid-cols-[13rem_1fr] sm:gap-x-6 sm:gap-y-3 ${a.novidade ? "-mx-4 bg-vinho-claro/60 px-4 sm:-mx-5 sm:px-5" : ""}`}
+                  className="grid gap-1.5 border-b border-linha py-6 sm:grid-cols-[13rem_1fr] sm:gap-x-6 sm:gap-y-3"
                 >
                   <h3 className="font-display text-2xl font-extrabold uppercase leading-none tracking-wide text-vinho">
                     {a.nome}
                   </h3>
-                  <div className="text-lg leading-snug">
-                    {a.novidade && (
-                      <p className="mb-2 flex flex-wrap items-center gap-2">
-                        <Carimbo className="text-vinho">Novidade</Carimbo>
-                        <span className="text-sm font-semibold">Chega em janeiro.</span>
-                      </p>
-                    )}
-                    {a.texto}
-                  </div>
+                  <div className="text-lg leading-snug">{a.texto}</div>
                   <LinkWhatsApp
                     ativacao={a.nome}
                     aria-label={`Quero ${a.nome} na festa: falar no WhatsApp`}
@@ -305,7 +334,10 @@ export default function App() {
           </p>
           <div className="mt-14 columns-2 gap-4 md:columns-3 md:gap-6 lg:columns-4 [&>*]:mb-4 md:[&>*]:mb-6">
             {portfolio.map((p) => (
-              <Reservado key={p.titulo} titulo={p.titulo} detalhe={p.detalhe} proporcao={p.proporcao} className="break-inside-avoid" />
+              <figure key={p.arquivo} className="break-inside-avoid bg-papel p-2 pb-3 text-tinta">
+                <Foto arquivo={p.arquivo} alt={p.legenda} className="aspect-[3/4]" />
+                <figcaption className="mt-2 px-1 text-sm leading-snug text-tinta-suave">{p.legenda}</figcaption>
+              </figure>
             ))}
           </div>
         </Dobra>
@@ -316,19 +348,18 @@ export default function App() {
           <div className="mt-14 flex flex-col gap-16">
             {depoimentos.map((d, i) => (
               <article key={d.tipo} className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
-                <Reservado
-                  titulo={d.foto}
-                  detalhe="Foto real da festa"
-                  proporcao="paisagem"
-                  className={`text-tinta-suave ${i % 2 ? "md:order-2" : ""}`}
+                <Foto
+                  arquivo={d.foto.arquivo}
+                  alt={d.foto.alt}
+                  className={`aspect-[4/3] ${i % 2 ? "md:order-2" : ""}`}
                 />
                 <div className="flex flex-col gap-4">
                   <p className="font-display text-xl font-bold uppercase tracking-wide text-vinho">{d.tipo}</p>
-                  <Reservado
-                    titulo="Print do depoimento"
-                    detalhe="Mensagem real de quem contratou"
-                    proporcao="paisagem-baixa"
-                    className="text-tinta-suave"
+                  <Foto
+                    arquivo={d.print.arquivo}
+                    alt={d.print.alt}
+                    inteira
+                    className="mx-auto max-w-md border border-linha"
                   />
                 </div>
               </article>
@@ -370,11 +401,10 @@ export default function App() {
                 </div>
               </dl>
             </div>
-            <Reservado
-              titulo="Foto do Ludson e da Joeline"
-              detalhe="Retrato dos dois, vertical"
-              proporcao="retrato"
-              className="md:mt-4 md:self-start"
+            <Foto
+              arquivo="equipe"
+              alt="Equipe da DigaXis de preto, em frente a um painel de flores numa festa"
+              className="aspect-[4/5] md:mt-4 md:self-start"
             />
           </div>
         </Dobra>

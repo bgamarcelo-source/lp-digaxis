@@ -27,12 +27,42 @@ export const config = {
     storymaker: null as string | null,
   },
 
-  /**
-   * Marcas corporativas da faixa de logos (lista no dossiê do cliente). Ficam como espaço reservado,
-   * sem nome, até o cliente autorizar e mandar os arquivos.
-   */
-  quantidadeDeMarcas: 6,
 };
+
+/**
+ * Marcas da faixa de logos: arquivos enviados pelo cliente (Drive, pasta de logos, 18/12/2026),
+ * em public/marcas. `escuro` = logo branca, vai num cartão escuro.
+ */
+export const marcas: { arquivo: string; nome: string; escuro?: boolean }[] = [
+  { arquivo: "atlas-schindler", nome: "Atlas Schindler" },
+  { arquivo: "natura", nome: "Natura" },
+  { arquivo: "coco-bambu", nome: "Coco Bambu" },
+  { arquivo: "mrv", nome: "MRV" },
+  { arquivo: "sesc-pr", nome: "Sesc PR" },
+  { arquivo: "pucpr", nome: "PUCPR" },
+  { arquivo: "belagricola", nome: "Belagrícola" },
+  { arquivo: "a-yoshii", nome: "A.Yoshii" },
+  { arquivo: "catuai-shopping", nome: "Catuaí Shopping Londrina" },
+  { arquivo: "colegio-marista", nome: "Colégio Marista Londrina" },
+  { arquivo: "principia", nome: "Principia" },
+  { arquivo: "de-sangosse", nome: "De Sangosse", escuro: true },
+  { arquivo: "platform-science", nome: "Platform Science" },
+  { arquivo: "vale-verde", nome: "Vale Verde Farmácias" },
+  { arquivo: "conquista-formaturas", nome: "Conquista Formaturas" },
+  { arquivo: "colegio-prime", nome: "Colégio Prime Londrina" },
+  { arquivo: "santa-marta", nome: "Colégio Santa Marta Ibiporã" },
+  { arquivo: "pado", nome: "Pado" },
+  { arquivo: "linea-brasil", nome: "Linea Brasil" },
+  { arquivo: "redevet", nome: "RedeVet Distribuidora" },
+  { arquivo: "dialli", nome: "Dialli Distribuidora" },
+  { arquivo: "zenz-western", nome: "Zenz Western" },
+  { arquivo: "hamers", nome: "Hamer's" },
+  { arquivo: "mells-boutique", nome: "Mell's Boutique" },
+  { arquivo: "dacho", nome: "Dachô Restaurante Japonês" },
+];
+
+/** Caminho de um arquivo de public/, respeitando a base da publicação (prévia em /lp-digaxis/). */
+export const midia = (caminho: string) => `${import.meta.env.BASE_URL}${caminho}`;
 
 /** Dados da marca que aparecem em mais de um lugar (fonte: dossiê do cliente, 03/12/2026). */
 export const marca = {
