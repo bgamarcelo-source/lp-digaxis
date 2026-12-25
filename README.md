@@ -26,14 +26,12 @@ depoimentos foram recortados sem o nome nem o número de quem mandou.
 
 | Falta | Onde entra |
 |---|---|
-| Número oficial do WhatsApp | `config.whatsappNumero` em `src/config.ts` (um lugar só; todos os botões usam) |
 | Números da dobra 02 (cidades, eventos, fotos impressas) | `config.numeros` em `src/config.ts` (só o número; a página põe "+" e "mil") |
-| Como funcionam o Totem e o Storymaker | `config.descricoes` em `src/config.ts` |
 | Ano de início | `config.anoDeInicio` em `src/config.ts` |
-| Domínio | sugestão do card: digaxiseventoslondrina.com.br |
+| Domínio | digaxiseventos.com (Bruno, 22/12), mas em 24/12 ele ainda não estava registrado. O .com.br é de outra empresa, do Rio |
 | GTM e pixel Meta | comentário `PENDENTE` no `index.html` |
 
-Sem número oficial, os botões abrem o WhatsApp com a mensagem pronta e a pessoa escolhe o contato.
+Os botões abrem o WhatsApp oficial (43 9980-0956), com a mensagem pronta.
 A mensagem é a da copy: "Oi! Vim pelo site e quero ver se minha data está livre." Se a pessoa escolher a
 data no canhoto, a mensagem leva a data junto.
 

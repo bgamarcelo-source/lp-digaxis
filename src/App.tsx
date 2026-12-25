@@ -153,8 +153,8 @@ function FaixaDeMarcas() {
 }
 
 const ativacoes: { nome: string; texto: ReactNode }[] = [
+  { nome: "Máquina de pelúcias e brindes", texto: "Cada convidado tenta pegar a sua lembrança." },
   { nome: "Cabine de fotos", texto: "Os convidados fazem pose e saem com a foto impressa na hora." },
-  { nome: "Cabine inflável com LED", texto: "Cabe a turma toda, até 10 pessoas." },
   { nome: "Plataforma 360", texto: "A câmera gira em volta do convidado e o vídeo sai pronto para postar." },
   { nome: "Espelho mágico", texto: "O espelho tira a foto e imprime na hora." },
   { nome: "Totem", texto: <AConfirmar valor={config.descricoes.totem} rotulo="como funciona o Totem" /> },
@@ -163,7 +163,6 @@ const ativacoes: { nome: string; texto: ReactNode }[] = [
     texto: <AConfirmar valor={config.descricoes.storymaker} rotulo="como funciona o Storymaker" />,
   },
   { nome: "Álbum dedicatória", texto: "O convidado cola a foto e deixa um recado para quem fez a festa." },
-  { nome: "Máquina de pelúcias e brindes", texto: "Cada convidado tenta pegar a sua lembrança." },
 ];
 
 /** Fotos reais (banco de imagens do cliente, 18/12/2026), em public/fotos. */
@@ -239,7 +238,7 @@ export default function App() {
           texto={
             <>
               <h1 className="font-display text-hero font-extrabold uppercase">
-                Cabine de fotos, espelho mágico e plataforma 360{" "}
+                Cabine de fotos, máquina de pelúcias, espelho mágico e plataforma 360{" "}
                 <span className="text-vinho">em Londrina e região</span>
               </h1>
               <p className="max-w-[38ch] text-xl font-semibold leading-snug md:text-2xl">

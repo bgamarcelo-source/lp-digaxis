@@ -8,7 +8,7 @@ export const config = {
    * ÚNICO lugar onde o número entra. Enquanto for null, os botões abrem o WhatsApp com a
    * mensagem pronta e a pessoa escolhe o contato.
    */
-  whatsappNumero: null as string | null,
+  whatsappNumero: "4399800956" as string | null,
 
   /** Números da dobra 02, só o número (a página põe o "+" e o "mil"). Ex.: 40. */
   numeros: {
@@ -23,8 +23,8 @@ export const config = {
 
   /** Descrições que a copy deixou em XX (dobra 03). */
   descricoes: {
-    totem: null as string | null,
-    storymaker: null as string | null,
+    totem: "Tira a foto e imprime na hora, em pouco espaço. Ideal para evento de empresa." as string | null,
+    storymaker: "Posta a festa nos seus stories em tempo real e entrega um vídeo editado para o Reels." as string | null,
   },
 
 };
